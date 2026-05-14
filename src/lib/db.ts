@@ -4,7 +4,7 @@ import path from "path";
 import fs from "fs";
 import type { UserRow, AnimeListItem, DiscussionRow } from "@/types";
 
-const dbPath = path.join(process.cwd(), "animeverse.db");
+const dbPath = process.env.DB_PATH || path.join(process.cwd(), "animeverse.db");
 let db: Database.Database | null = null;
 
 const schema = `
